@@ -73,6 +73,15 @@ a.course:hover { border-color: var(--accent); color: var(--accent); }
 .open:hover { background: var(--accent-deep); color: #fff; }
 .empty { color: var(--ink-2); }
 .copy { margin: 4px 0 0; text-align: center; font-size: 12px; color: var(--ink-2); }
+.cite { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--panel-2); padding: 8px 12px; margin: 18px 0 6px; }
+.cite summary { font: 700 13px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); cursor: pointer; }
+.cite h3 { font: 700 13px var(--font-display); margin: 12px 0 4px; color: var(--ink); }
+.cite p { margin: 4px 0; font-size: 13.5px; color: var(--ink-2); }
+.cite .ref { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+.cite .ref > div, .cite pre { margin: 0; background: var(--plate); border: 1px solid var(--rule); border-radius: 6px; padding: 7px 9px; font-size: 13.5px; color: var(--ink); overflow-wrap: anywhere; }
+.cite pre { font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+.cite button { font: 600 12px var(--font-display); border: 1px solid var(--ctl-border); background: var(--plate); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.cite button:hover { border-color: var(--accent); color: var(--accent); }
 /* wide screens: the whole page fits the window, no scrolling; pictures take whatever height is left */
 .pic img { position: absolute; inset: 0; }
 @media (min-width: 1250px) {
@@ -118,7 +127,7 @@ a.course:hover { border-color: var(--accent); color: var(--accent); }
     <ul class="purpose" aria-label="What the digital twins are for">
       <li><b>See the impact</b><p>Discover how chemical engineers shape food, water, energy, health and the planet.</p><p class="uses"><span>Use it for:</span> open houses, high-school visits, outreach</p></li>
       <li><b>Connect your courses</b><p>Integrative case studies: each twin brings balances, thermo, transport, kinetics, control and design together in one real system, with its equations and references.</p><p class="uses"><span>Use it for:</span> lecture demos, lab prep, <a href="problems/" target="_blank" rel="noopener">course problem sets ↗</a></p></li>
-      <li><b>Explore what-ifs</b><p>Change conditions and watch the process respond, as industry does with its own digital twins.</p><p class="uses"><span>Use it for:</span> design studies, operator training, research</p></li>
+      <li><b>Explore what-ifs</b><p>Change conditions and watch the process respond, as industry does with its own digital twins.</p><p class="uses"><span>Use it for:</span> design studies, operator training, research, <a href="#cite" id="cite-link">how to cite ↓</a></p></li>
     </ul>
   </div>
 </header>
@@ -130,6 +139,14 @@ a.course:hover { border-color: var(--accent); color: var(--accent); }
     <select id="subject" aria-label="Filter by subject"></select>
   </div>
   <main class="grid" id="grid" aria-live="polite"></main>
+  <details class="cite" id="cite">
+    <summary>How to cite the twin collection</summary>
+    <p>If you use the digital twins in a course, a talk or a publication, please cite the collection.</p>
+    <h3>Citation</h3>
+    <div class="ref"><div id="cite-all"></div><button type="button" data-copy="cite-all">Copy</button></div>
+    <h3>BibTeX</h3>
+    <div class="ref"><pre id="cite-bib"></pre><button type="button" data-copy="cite-bib">Copy</button></div>
+  </details>
   <p class="copy">© Victor M. Zavala, Department of Chemical and Biological Engineering, UW–Madison, 2026</p>
 </div>
 
@@ -315,4 +332,37 @@ subj.onchange = () => { active = subj.value ? +subj.value : null; save(); render
 if (active && !used.includes(active)) active = null;
 if (theme && !THEMES[theme]) theme = null;
 render();
+
+// ---------- how to cite ----------
+(() => {
+  const SITE = "https://vzavala.github.io/CBEResources/CaseStudies/cbe-digital-twins/";
+  const DOI = "https://doi.org/10.5281/zenodo.24845219";
+  const ORG = "Department of Chemical and Biological Engineering, University of Wisconsin–Madison";
+  const now = new Date();
+  const seen = now.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const iso = now.toISOString().slice(0, 10);
+  const $ = id => document.getElementById(id);
+  $("cite-all").innerHTML = `Zavala, V. M. (2026). <i>ChemE Digital Twins</i> [Interactive web resource]. ${ORG}. ${DOI}. Available at ${SITE} (accessed ${seen}).`;
+  $("cite-bib").textContent = `@misc{zavala2026chemetwins,
+  author       = {Zavala, Victor M.},
+  title        = {{ChemE} Digital Twins},
+  year         = {2026},
+  howpublished = {Interactive web resource, ${ORG.replace("–", "--")}},
+  doi          = {10.5281/zenodo.24845219},
+  url          = {${SITE}},
+  note         = {Accessed ${iso}}
+}`;
+  // top link: open the panel and scroll this page only (scrollIntoView would also scroll a page that hosts this one)
+  $("cite-link").onclick = e => { e.preventDefault(); const d = $("cite"); d.open = true;
+    window.scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + window.scrollY - 12), behavior: "smooth" }); };
+  $("cite").addEventListener("click", async e => {
+    const b = e.target.closest("button[data-copy]"); if (!b) return;
+    const el = $(b.dataset.copy), text = el.textContent;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (err) {}
+    if (!ok) { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { ok = document.execCommand("copy"); } catch (err) {} }
+    b.textContent = ok ? "Copied" : "Selected: press Ctrl/Cmd+C"; setTimeout(() => b.textContent = "Copy", 1800);
+  });
+})();
 </script>
