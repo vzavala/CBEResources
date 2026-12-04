@@ -90,7 +90,10 @@ a.course:hover { border-color: var(--accent); color: var(--accent); }
   .hero .wrap { padding-block: 10px; }
   h1 { font-size: clamp(30px, 3.2vw, 40px); }
   .purpose li { padding: 7px 10px; }
-  .body.wrap { padding-block: 8px 6px; gap: 8px; grid-template-rows: auto 1fr auto; }
+  .body.wrap { padding-block: 8px 6px; gap: 8px; grid-template-rows: auto auto auto 1fr; }
+  /* the cite panel sits right under the cards; the copyright line keeps the bottom of the window */
+  .cite { margin: 4px 0 0; }
+  .body.wrap > .copy { align-self: end; }
   /* every card spans a picture track and a text track of the page grid, so all pictures get the same height */
   .grid { grid-template-rows: repeat(2, auto auto); align-content: start; gap: 12px; }
   .plate { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
