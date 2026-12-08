@@ -176,6 +176,13 @@
   .scope-box { margin: 12px 0 4px; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--best); background: var(--best-bg); display: grid; gap: 4px; max-width: 130ch; }
   .scope-box > b { font: 800 16px var(--display); color: var(--best); }
   .scope-box span { font-size: 14px; }
+  .levelbar { display: flex; border-radius: 6px; overflow: hidden; margin: 12px 0 4px; background: linear-gradient(to right, #F4A6A0 0%, #F4A6A0 10%, #F8C9A0 30%, #FBE7A1 50%, #CDE7B0 70%, #9FD5A8 90%, #9FD5A8 100%); }
+  .levelbar span.lvl1, .levelbar span.lvl2, .levelbar span.lvl3, .levelbar span.lvl4, .levelbar span.lvl5 { background: transparent; }
+  .levelbar span { flex: 1; padding: 8px 4px; font-size: 13px; font-weight: 600; text-align: center; }
+  .lvl1 { background: #F4A6A0; color: #111; } .lvl2 { background: #F8C9A0; color: #111; } .lvl3 { background: #FBE7A1; color: #111; }
+  .lvl4 { background: #CDE7B0; color: #111; } .lvl5 { background: #9FD5A8; color: #111; }
+  .levelbar-ends { display: flex; justify-content: space-between; font-size: 12px; color: #666; margin-bottom: 12px; }
+  td.lvcell { font-weight: 600; white-space: nowrap; }
 </style>
 <style>
   header { padding: 10px 0 14px; border-bottom: none; }
@@ -214,12 +221,12 @@
     <div class="dept">Department of Chemical &amp; Biological Engineering · UW–Madison</div>
     <h1>Generative AI Guidelines for CBE Students</h1>
     <div class="scope-box">
-      <b>This guide is about generative AI, mainly large language models.</b>
-      <span>That means chatbots and assistants that write text or code, such as ChatGPT, Microsoft Copilot, Google Gemini and Claude. It does <b>not</b> cover other AI tools, such as the machine learning, optimization or simulation methods you learn and use in CBE courses and research. Those follow your course's normal rules. In this guide, "AI" means generative AI. <a href="#students-glossary">How the terms relate →</a></span>
+      <b>Our approach: the Wisconsin Brand. Strong fundamentals, cutting-edge applications, learning with people.</b>
+      <span>Master the fundamentals yourself so you can judge what AI gives you, use AI where your courses allow it, and keep learning from instructors, TAs and classmates. This guide covers <b>generative AI tools</b>: chatbots (Copilot Chat, Gemini, ChatGPT, Claude), coding assistants, AI agents, and AI features in search, apps, smart glasses and calculators. It does <b>not</b> cover the AI methods students learn and build (PCA, regression, neural networks, Bayesian optimization, digital twins in CBE 255, 355, 470, 562, labs and research), which follow normal course rules, or everyday software such as Excel, MATLAB or Aspen unless an AI feature writes content. <b>Rule of thumb:</b> if a tool produces text, code, figures or solutions that are submitted, or does the thinking an assignment asks for, these guidelines apply. In this guide, "AI" means generative AI. <a href="#students-glossary">How the terms relate →</a></span>
     </div>
     <div class="legend">
       <span><span class="pill p-policy">UW policy</span> a university rule you must follow</span>
-      <span><span class="pill p-best">Recommended</span> advice for using AI well, not a rule</span>
+      <span><span class="pill p-best">Recommended</span> CBE advice, not a rule</span>
     </div>
     <p class="scope" style="background:var(--policy-bg)">Only items marked <b>UW policy</b> are university rules. Everything else in this guide is a recommendation from the CBE department. Your instructor's course rules always apply.</p>
   </div>
@@ -236,7 +243,7 @@
     <div class="g g-should"><h3>Recommended</h3><ul>
       <li>Verify AI output with engineering judgment (units, balances, limits)</li>
       <li>Disclose and cite AI use when it's allowed</li>
-      <li>Use AI to learn, not to skip the learning</li>
+      <li>On exams, use only the resources your instructor lists</li>
       <li>Keep your prompts or chat history for graded work</li></ul></div>
     <div class="g g-ask"><h3>Ask</h3><ul>
       <li>Rules unclear? Ask your instructor <b>before</b> you use AI</li>
@@ -247,16 +254,21 @@
   <div class="tiles" id="tiles-students"></div>
   </div>
 
-  <section class="page" data-page="students-check" data-desc="A 6-step check before you use AI on any assignment" hidden>
+  <section class="page" data-page="students-check" data-desc="A 6-step check and the five CBE AI levels" hidden>
     <h2>Can I use AI on this?</h2>
     <ol class="list">
-      <li>Check the syllabus, Canvas and the assignment instructions for an AI statement.</li>
-      <li>If AI is prohibited, or the rules don't mention AI and you're unsure: don't use it. Ask your instructor first.</li>
-      <li>If AI is allowed: use it only in the ways the instructor permits (e.g., brainstorming, debugging, grammar).</li>
+      <li>Find the <b>CBE AI level</b> (1–5) in the syllabus for this kind of work (homework, exams, labs, coding), and any level stated on the assignment.</li>
+      <li><b>If in doubt, ask your instructor before you use AI.</b> If AI is prohibited, or the rules don't mention AI, don't use it.</li>
+      <li>If AI is allowed: use it only as the level and the assignment describe.</li>
       <li>Check your data: is anything you'd paste in protected? (See the data table below.)</li>
       <li>Use a UW NetID tool for any non-public course material.</li>
       <li>Verify the output and disclose your use as the course requires.</li>
     </ol>
+    <h3 class="sub">CBE AI levels: where each course stands</h3>
+    <p>Every CBE syllabus has an official UW statement and a CBE AI level for each kind of work, for example <i>Homework 3; Exams 1; Labs 3; Coding 2</i>. A task or exam can state its own level. If you are not sure which level applies, ask your instructor first.</p>
+    <div class="levelbar" role="img" aria-label="Five CBE AI levels from less to more AI use"><span class="lvl1">1 Prohibited</span><span class="lvl2">2 Limited</span><span class="lvl3">3 Task-specific</span><span class="lvl4">4 Allowed, cited</span><span class="lvl5">5 Integrated</span></div>
+    <div class="levelbar-ends"><span>Less AI use</span><span>More AI use</span></div>
+    <div class="tbl"><table><thead><tr><th>Level</th><th>Statement (verbatim)</th></tr></thead><tbody><tr><td class="lvcell lvl1">1 Prohibited</td><td><i>"Generative AI tools (chatbots, coding assistants, and AI features in other apps) may not be used for any part of this work: not to generate ideas, text, code, calculations, figures, or solutions, and not to check or edit your answers. All of this work must be your own."</i></td></tr><tr><td class="lvcell lvl2">2 Limited</td><td><i>"You may use generative AI only to brainstorm ideas or to check the grammar and wording of text you wrote yourself. You may not use AI to solve problems, do calculations, write or debug code, analyze data, or produce any content you submit. State in your submission how you used AI."</i></td></tr><tr><td class="lvcell lvl3">3 Task-specific</td><td><i>"You may use generative AI only on tasks the instructor marks ‘AI allowed’, and only in the way each task describes (for example, debugging code in a named lab). On all other tasks, AI may not be used. Cite each use: the tool, what you asked, and how you checked the output."</i></td></tr><tr><td class="lvcell lvl4">4 Allowed, cited</td><td><i>"You may use generative AI for this work, including for ideas, text, code, and calculations. Cite each use: the tool, what you asked, and how you checked and changed the output. You are responsible for the accuracy of everything you submit and must be able to explain it without AI."</i></td></tr><tr><td class="lvcell lvl5">5 Integrated</td><td><i>"Generative AI is part of this work, and some tasks require you to use it. Use AI as directed, check its output with engineering judgment (units, balances, limiting cases, and sources), and explain what you kept, what you changed, and why. Cite each use: the tool, what you asked, and how you checked the output."</i></td></tr></tbody></table></div>
   </section>
 
   <section class="page" data-page="students-policy" data-desc="Academic integrity, protected data and approved tools" hidden>
@@ -294,33 +306,34 @@
       <li><a href="https://www.wisconsin.edu/regents/policies/acceptable-use-of-information-technology-resources/">Regent Policy Document 25-3: Acceptable Use of Information Technology Resources</a></li>
       <li><a href="https://policy.wisc.edu/library/UW-509">UW–Madison Policy UW-509: Incident Reporting and Response</a>: report a possible data exposure, including through AI</li>
     </ul>
-    <p class="note"><b>Status, November 2026.</b> These are the rules in force. The College of Engineering has no separate college-wide generative AI policy, so UW policy and your instructor's course rules apply. Under the campus <a href="https://news.wisc.edu/uw-madison-designates-2026-as-the-year-of-ai-readiness-and-competency/">2026 Year of AI Readiness and Competency</a>, a provost's working group is writing a plain-language statement on acceptable AI use; this guide will be updated when it is published.</p>
+    <p class="note"><b>Status, December 2026.</b> These are the rules in force. The College of Engineering has no separate college-wide generative AI policy, so UW policy and your instructor's course rules apply. Under the campus <a href="https://news.wisc.edu/uw-madison-designates-2026-as-the-year-of-ai-readiness-and-competency/">2026 Year of AI Readiness and Competency</a>, a provost's working group is writing a plain-language statement on acceptable AI use; this guide will be updated when it is published.</p>
   </section>
 
-  <section class="page" data-page="students-practice" data-desc="OK vs. not-OK examples, verifying, disclosing and citing, research labs" hidden>
-    <h2>Using AI well in CBE <span class="pill p-best">Recommended</span></h2>
+  <section class="page" data-page="students-practice" data-desc="Allowed and not-allowed examples, verifying, disclosing and citing, research labs" hidden>
+    <h2>Using AI in CBE <span class="pill p-best">Recommended</span></h2>
     <h3 class="sub">Examples in CBE courses (when your instructor allows AI)</h3>
     <div class="two">
-      <div class="ok"><h4>Usually fine (if allowed)</h4><ul>
+      <div class="ok"><h4>Examples an instructor may allow</h4><ul>
         <li>Asking for a different explanation of a concept (fugacity in CBE 310/311, boundary layers in CBE 320)</li>
-        <li>Generating extra practice problems to test yourself before an exam</li>
         <li>Asking for a hint on setting up a material balance in CBE 250, then finishing the problem yourself</li>
+        <li>Brainstorming or outlining before you write a report yourself</li>
         <li>Checking grammar and clarity in a lab report you wrote (CBE 324/424)</li></ul></div>
-      <div class="notok"><h4>Not OK</h4><ul>
+      <div class="notok"><h4>Not allowed</h4><ul>
         <li>Pasting a homework problem and submitting the AI's solution when AI is prohibited</li>
         <li>Having AI write the discussion section of a lab report without permission</li>
         <li>Uploading a teammate's report, someone's grades, or co-op employer documents</li>
         <li>Accepting AI numbers without checking. AI often gets units, signs and property data wrong.</li>
-        <li>Using AI on exams or quizzes unless explicitly allowed</li>
+        <li>Using AI on exams or quizzes unless explicitly allowed. Phones, smartwatches, smart glasses and AI-enabled calculators are not allowed unless your instructor lists them.</li>
         <li>Using AI to debug code in CBE 255, except on the specific problems where it is allowed. Debugging is a skill you build there yourself.</li></ul></div>
     </div>
-    <h3 class="sub">Using AI well as a chemical engineer: connect it back to your course</h3>
+    <h3 class="sub">Connect it back to your course</h3>
     <p class="note" style="margin-top:0">AI, a classmate or office hours can get you past one problem. Exams and later courses test the connections between problems, so close the loop every time.</p>
     <ol class="list">
       <li><b>Find where it was covered.</b> After a hint, look up the topic in your lecture notes, the textbook and earlier homework.</li>
       <li><b>Name the principle.</b> Which balance, law or assumption does this problem use? Where else have you used it?</li>
       <li><b>Try a cousin problem.</b> Solve a similar problem from class or the textbook without any help.</li>
       <li><b>Explain it in your own words.</b> If you can't explain it without the AI's text, you haven't learned it yet.</li>
+      <li><b>Talk it through with people.</b> In office hours and class discussion you hear how your instructor, TAs and classmates reason through a problem.</li>
     </ol>
     <p class="src-link">Official source: <a href="https://researchguides.library.wisc.edu/GenerativeAI/InCoursework">UW–Madison Libraries: using generative AI in your coursework</a></p>
     <h3 class="sub">Verify like an engineer</h3>
@@ -440,7 +453,7 @@
   </section>
   <section class="page" data-page="students-quiz" data-desc="12 quick questions to test what you know, with instant feedback" hidden>
     <h2>Quiz: Check your understanding</h2>
-    <p class="note">Pick an answer to see whether it's right and why. Nothing is recorded, so take it as often as you like.</p>
+    <p class="note">Pick an answer to see whether it's right and why. Nothing is recorded, so take it as often as you like. Your instructor may ask you to take this quiz at the start of a course.</p>
     <div class="score" id="score"><span id="score-text">0 of 12 answered · 0 correct</span><button type="button" id="quiz-reset">Start over</button></div>
     <div class="quiz" id="quiz"></div>
     <div class="results" id="results" aria-live="polite">
@@ -452,7 +465,7 @@
   </section>
 </div>
 
-<footer><span>Last updated November 18, 2026</span><span>© Department of Chemical and Biological Engineering, UW–Madison</span></footer>
+<footer><span>Last updated December 8, 2026</span><span>© Department of Chemical and Biological Engineering, UW–Madison</span></footer>
 </main>
 <script>
   var VIEWS = ["students"];
@@ -515,7 +528,7 @@
     } catch (err) { done("Select the text to copy"); }
   });
 
-  var QUIZ = [["Your syllabus and the assignment instructions don't mention AI. What should you do?", ["Use AI freely, since it isn't prohibited", "Ask your instructor before using AI", "Use AI but don't mention it", "Use AI only for the final answer"], 1, "When the rules are unclear, ask first. Instructors set the AI rules for each course and assignment.", "policy"], ["Which of these can you paste into Microsoft Copilot Chat after signing in with your NetID?", ["A teammate's draft lab report", "Your classmates' grades", "Your instructor's posted problem set", "Process data from your co-op employer"], 2, "UW-approved tools are cleared for public and internal course material. Other people's work, grades and proprietary data are protected.", "policy"], ["Using AI on an assignment where it is prohibited can count as\u2026", ["Nothing, if your answer is correct", "Academic misconduct: use of unauthorized materials", "A minor formatting issue", "A violation only if detection software flags it"], 1, "Under the UW System student conduct code (Chapter 14), unauthorized AI use is \"use of unauthorized materials.\"", "policy"], ["You log in to a personal Claude account with your NetID. Is it now approved for internal course materials?", ["Yes, a NetID login makes any tool approved", "Only on campus Wi-Fi", "No. The NetID login only links your sign-in and adds no UW data protections", "Yes, for up to 10 pages"], 2, "Treat personal AI accounts as public. Use the UW-approved tools listed by UW\u2013Madison IT for course material.", "policy"], ["An AI tool gives you Antoine constants for a solvent. What's the best next step?", ["Use them; AI is usually right", "Ask the AI whether it's sure", "Check them against your textbook or a trusted property database", "Round them to two decimals"], 2, "AI can invent numbers and references. Verify property data against an authoritative source.", "best"], ["AI is allowed with disclosure. What should your AI-use statement include?", ["Just the tool's name", "The tool, what you used it for, and how you checked the results", "Nothing, if you edited the output", "A copy of every AI answer"], 1, "A good disclosure says which tool, for what, and how you verified it. Follow your course's specific format.", "best"], ["Which prompt best supports your learning in CBE 250?", ["\"Solve problem 3.\"", "\"Write my answer to problem 3 in my style.\"", "\"Give me a hint on setting up the material balance for problem 3, but don't solve it.\"", "\"Check and fix my solution.\""], 2, "Asking for hints and explanations, not answers, keeps the learning with you.", "best"], ["Which statement about the terms is correct?", ["\"AI\" and \"large language model\" mean the same thing", "Large language models are one kind of generative AI, which is part of the broader field of AI", "Machine learning models you build in CBE 355 fall under chatbot rules", "Generative AI only makes images"], 1, "AI \u2283 machine learning \u2283 deep learning \u2283 generative AI \u2283 large language models. Chatbots are only one small part of AI.", "best"], ["In your research lab, you want a free chatbot to make plots from unpublished data. What should you do?", ["Go ahead and delete the chat afterward", "Remove the column names first, then upload", "Don't. Unpublished research data is protected, so ask your research advisor about approved tools", "Upload it only if it's under 1 MB"], 2, "Unpublished research and confidential data stay out of AI tools unless a reviewed, approved tool is used. Your advisor's rules apply.", "policy"], ["An instructor suspects you used AI without permission. What happens first?", ["An automatic failing grade", "A detector score decides the case", "The instructor meets with you to discuss it", "Nothing; AI use can't be proven"], 2, "Suspected AI misuse is handled like any academic misconduct case, starting with a meeting.", "policy"], ["AI computes a heat duty for your exchanger problem. Which check is most likely to catch an error?", ["How confident the answer sounds", "Whether the units are consistent and the energy balance closes", "How long the explanation is", "Whether it cites a source"], 1, "Units and balances are the engineer's fastest error check, and AI often slips on both.", "best"], ["You realize you pasted a classmate's report into a free chatbot. What should you do?", ["Nothing; it's too late", "Delete the chat and move on", "Ask the chatbot to forget it", "Stop and tell your instructor. Suspected data incidents must be reported."], 3, "Report possible data incidents promptly so they can be handled properly.", "policy"]];
+  var QUIZ = [["Your syllabus and the assignment instructions don't mention AI. What should you do?", ["Use AI freely, since it isn't prohibited", "Ask your instructor before using AI", "Use AI but don't mention it", "Use AI only for the final answer"], 1, "When the rules are unclear, ask first. Instructors set the AI rules for each course and assignment.", "policy"], ["Which of these can you paste into Microsoft Copilot Chat after signing in with your NetID?", ["A teammate's draft lab report", "Your classmates' grades", "Your instructor's posted problem set", "Process data from your co-op employer"], 2, "UW-approved tools are cleared for public and internal course material. Other people's work, grades and proprietary data are protected.", "policy"], ["Using AI on an assignment where it is prohibited can count as\u2026", ["Nothing, if your answer is correct", "Academic misconduct: use of unauthorized materials", "A minor formatting issue", "A violation only if detection software flags it"], 1, "Under the UW System student conduct code (Chapter 14), unauthorized AI use is \"use of unauthorized materials.\"", "policy"], ["You log in to a personal Claude account with your NetID. Is it now approved for internal course materials?", ["Yes, a NetID login makes any tool approved", "Only on campus Wi-Fi", "No. The NetID login only links your sign-in and adds no UW data protections", "Yes, for up to 10 pages"], 2, "Treat personal AI accounts as public. Use the UW-approved tools listed by UW\u2013Madison IT for course material.", "policy"], ["An AI tool gives you Antoine constants for a solvent. What's the best next step?", ["Use them; AI is usually right", "Ask the AI whether it's sure", "Check them against your textbook or a trusted property database", "Round them to two decimals"], 2, "AI can invent numbers and references. Verify property data against an authoritative source.", "best"], ["AI is allowed with disclosure. What should your AI-use statement include?", ["Just the tool's name", "The tool, what you used it for, and how you checked the results", "Nothing, if you edited the output", "A copy of every AI answer"], 1, "A good disclosure says which tool, for what, and how you verified it. Follow your course's specific format.", "best"], ["You build a neural network in Python for a CBE 355 project to predict a property from data. Do the CBE generative AI guidelines apply to the model itself?", ["Yes, every kind of AI is covered", "No. AI methods you learn and build are course content; normal rules on collaboration and citing code apply", "Only if the model has more than a million parameters", "Only if you train it on a GPU"], 1, "The guidelines cover generative AI tools that write content for you. If a chatbot writes your code for the model, the guidelines apply to that part.", "best"], ["Which statement about the terms is correct?", ["\"AI\" and \"large language model\" mean the same thing", "Large language models are one kind of generative AI, which is part of the broader field of AI", "Machine learning models you build in CBE 355 fall under chatbot rules", "Generative AI only makes images"], 1, "AI \u2283 machine learning \u2283 deep learning \u2283 generative AI \u2283 large language models. Chatbots are only one small part of AI.", "best"], ["In your research lab, you want a free chatbot to make plots from unpublished data. What should you do?", ["Go ahead and delete the chat afterward", "Remove the column names first, then upload", "Don't. Unpublished research data is protected, so ask your research advisor about approved tools", "Upload it only if it's under 1 MB"], 2, "Unpublished research and confidential data stay out of AI tools unless a reviewed, approved tool is used. Your advisor's rules apply.", "policy"], ["An instructor suspects you used AI without permission. What happens first?", ["An automatic failing grade", "A detector score decides the case", "The instructor meets with you to discuss it", "Nothing; AI use can't be proven"], 2, "Suspected AI misuse is handled like any academic misconduct case, starting with a meeting.", "policy"], ["Your exam instructions allow \"a scientific calculator and one formula sheet.\" Can you wear smart glasses or use a calculator with a built-in AI assistant?", ["Yes, if you keep the AI features turned off", "No. Use only the listed resources; AI-enabled devices are not allowed unless your instructor lists them", "Only to check answers at the end", "Yes, if the device is your own"], 1, "On exams, anything not listed is an unauthorized material. Phones, smartwatches, smart glasses and AI-enabled calculators count, unless the instructor allows them.", "policy"], ["You realize you pasted a classmate's report into a free chatbot. What should you do?", ["Nothing; it's too late", "Delete the chat and move on", "Ask the chatbot to forget it", "Stop and tell your instructor. Suspected data incidents must be reported."], 3, "Report possible data incidents promptly so they can be handled properly.", "policy"]];
   var TOPICS = ["Unclear rules: ask first", "What can go into UW tools", "Unauthorized use is misconduct", "Personal accounts vs. UW tools", "Verify property data", "What a disclosure includes", "Prompts that support learning", "AI vs. large language models", "Unpublished research data", "If misuse is suspected", "Engineering checks", "Reporting a data mistake"];
 
   var PILLS = { policy: '<span class="pill p-policy">UW policy</span>', best: '<span class="pill p-best">Recommended</span>' };
